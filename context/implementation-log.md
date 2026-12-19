@@ -2,10 +2,53 @@
 
 A record of what was built, the decisions made along the way, and the bugs found and fixed, newest first. For how the app works today, see [`dev-onboarding.md`](dev-onboarding.md).
 
-**Current state (2026-10-06)**
+**Current state (2026-12-19)**
 - **Live** at `https://itayhzn.github.io/workout-app/`: the feature branch was merged to `main` (PR #3) and GitHub Pages deploys via GitHub Actions.
-- The private data repo `itayhzn/workout-data` is in use. People: Itay (the starter two-a-day plan plus a daily Posture Reset, with workouts syncing) and Gal (her own plan, see entry 8).
+- The private data repo `itayhzn/workout-data` is in use. People: Itay (his own one-session-a-day plan since entry 13, plus a daily Posture Reset, with workouts syncing) and Gal (her own plan, see entry 8).
 - Tests: 135 passing (unit + integration). Typecheck and production build are clean.
+
+---
+
+## 13. Itay's plan: one session a day, core inside the workouts — 2026-12-19
+
+Data only; no app code changed. Data-repo commit `7473aa0`. The starter plan (and [`workout-plan.md`](workout-plan.md), which describes it) is unchanged.
+
+**Why:** the floor sessions with Adam stopped being feasible, so core and mobility moved into the main workouts. The week changed too. History (Oct–Dec) showed 2–3 lifts a week, Legs B never done, no runs, and swims not logged.
+
+- **Week:** Posture Reset every day, and:
+
+  | Day | Workouts |
+  |---|---|
+  | Sun | Push |
+  | Mon | Legs, then Technique Swim |
+  | Tue | Steady Swim |
+  | Wed | Pull |
+  | Thu | Easy Run |
+  | Fri | Family Walk |
+  | Sat | Long Run |
+
+  The floor sessions, Saturday Stretch, Run & Rope, Stair Climber, Interval Swim and the home workouts stay in the plan but off the schedule.
+- **Time limits:** gym part ≤45 min, core/mobility ≤20, swim 30, run ≤1 hour.
+  - **Push** (`push-a-easy-run`): 44.8 + 17.0 min, shown as 60.
+  - **Pull** (`pull-a-run-rope`): 44.5 + 15.7 min, shown as 60.
+  - **Legs** (`legs-a-steady-swim`): 38.5 + 16.9 min, shown as 55.
+  - **Easy Run:** 33.4 + 11.1 min, shown as 45.
+  - **Long Run:** 51.4 + 16.9 min, shown as 70.
+
+  These come from the app's estimator. Logged lifts took about as long as it predicts: Push A was estimated at 40 min and took 32–38.
+- **A/B merged into Push, Pull and Legs.** They keep the A ids (ids never change). Push B, Pull B and Legs B are deleted; past sessions keep their own copies.
+  - **Starting weights:** the latest logged weights.
+  - **Rests shortened** so everything fits: 60 s on compounds (75 s on squat and RDL), 45 s per superset round.
+  - **Push:** bench, incline DB press, shoulder press, lateral raise + pushdown, cable fly + face pulls, push-ups.
+  - **Pull:** assisted pull-ups, lat pulldown, barbell row, seated cable row + reverse fly, then EZ curl + back extension + hammer curl.
+  - **Legs:** goblet squat, RDL, hip thrust, walking lunges, leg curl + calf raise. Legs lost its 07:25 leave-by: Monday has no deadline.
+- **Core and mobility close each gym and run workout.** It's a back-friendly circuit (dead bug, bird dog, side planks, then plank or glute bridge), 2–3 rounds, followed by stretches that suit the day.
+- **Runs are from home and measured in km:**
+  - **Easy Run:** 5 km, leave-by 07:25.
+  - **Long Run** (new, `long-run`): 8 km, no deadline.
+  - **Progression:** the Running exercise has a new tip, "Add 1 km to the target when the last run felt easy". The runs use the 6 min/km estimate, so the 1-hour run cap is ~10 km.
+- **Swims and walk:** Technique Swim lost its 07:25 deadline (it follows Legs on Monday). Family Walk is 30 minutes.
+- **How it was done:** the same one-off script approach as entry 12 (parser, validator, canonical writer; the files were checked to be canonical first). Item ids were kept for exercises a workout already had.
 
 ---
 
